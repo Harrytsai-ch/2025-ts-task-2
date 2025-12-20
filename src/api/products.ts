@@ -64,7 +64,7 @@ export const apiGetProducts = (params: {
   page?: string
   category?: string
 }): Promise<AxiosResponse<GetProductsResponse>> =>
-  productApi.get(`/v2/api/${API_PATH}/admin/products`, {
+  productApi.get<GetProductsResponse>(`/v2/api/${API_PATH}/admin/products`, {
     params,
   })
 
@@ -75,7 +75,7 @@ export const apiGetProducts = (params: {
 export const apiCreateProduct = (
   params: CreateProductParams,
 ): Promise<AxiosResponse<CreateProductResponse>> =>
-  productApi.post(`/v2/api/${API_PATH}/admin/product`, {
+  productApi.post<CreateProductResponse>(`/v2/api/${API_PATH}/admin/product`, {
     data: params,
   })
 
@@ -87,7 +87,7 @@ export const apiEditProduct = (
   params: EditProductParams,
 ): Promise<AxiosResponse<EditProductResponse>> => {
   const { data, id } = params
-  return productApi.put(`/v2/api/${API_PATH}/admin/product/${id}`, {
+  return productApi.put<EditProductResponse>(`/v2/api/${API_PATH}/admin/product/${id}`, {
     data,
   })
 }
@@ -99,7 +99,7 @@ export const apiEditProduct = (
 export const apiDeleteProduct = (
   productId: string,
 ): Promise<AxiosResponse<DeleteProductResponse>> =>
-  productApi.delete(`/v2/api/${API_PATH}/admin/product/${productId}`)
+  productApi.delete<DeleteProductResponse>(`/v2/api/${API_PATH}/admin/product/${productId}`)
 
 // TODO: 為 apiUploadImage 函式加上型別註解
 // 提示：
@@ -107,4 +107,4 @@ export const apiDeleteProduct = (
 // - 回傳值是 Promise<AxiosResponse<UploadImageResponse>>
 // - 這是一個 async 函式
 export const apiUploadImage = async (file: FormData): Promise<AxiosResponse<UploadImageResponse>> =>
-  productApi.post(`/v2/api/${API_PATH}/admin/upload`, file)
+  productApi.post<UploadImageResponse>(`/v2/api/${API_PATH}/admin/upload`, file)

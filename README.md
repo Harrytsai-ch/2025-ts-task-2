@@ -79,13 +79,13 @@ API 回應通常包含：
 
 ## 練習步驟
 
-### 第一步：型別定義 (src/types/product.ts)
+### 第一步：型別定義 (src/types/product.ts)(V)
 
 1. 將所有 `unknown` 替換為正確的型別
 2. 定義 `ProductData` 介面的所有屬性
 3. 完成其他介面和型別的定義
 
-### 第二步：API 函式 (src/api/products.ts)
+### 第二步：API 函式 (src/api/products.ts)(V)
 
 1. 匯入需要的型別定義
 2. 為所有函式參數加上型別註解
